@@ -17,17 +17,21 @@ const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 
-// Security headers (allow uploaded images to be served cross-origin to Vite dev server)
+// Trust first reverse proxy (Render, Railway, etc.) for accurate client IPs in rate limiting
+app.set('trust proxy', 1);
+
+// Security headers (allow uploaded images to be served cross-origin to frontend)
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
 
-// CORS configuration
+// CORS configuration (strip trailing slashes so dashboard env values always match Origin header)
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim());
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
 app.use(
   cors({
