@@ -59,7 +59,7 @@ Local infrastructure issues—such as potholes, garbage accumulation, water leak
 | Backend | Node.js, Express.js, JWT, bcryptjs, Multer, express-validator, Helmet, CORS, Morgan, express-rate-limit |
 | Database | MongoDB (Local or Atlas) with Mongoose ODM |
 | Testing | Jest, Supertest, mongodb-memory-server |
-| Documentation & API | Postman collection, Markdown README, Code0 dev log template |
+| Documentation & API | Postman collection, Markdown README |
 
 > **Note on OpenStreetMap / Leaflet:** CivicPulse uses free OpenStreetMap tiles via Leaflet—no paid Google Maps API key is required. Coordinates are optional, and complaints work smoothly with street addresses alone.
 
@@ -103,7 +103,6 @@ CivicPulse/
 │   ├── app.js                   # Express app (exported for Supertest)
 │   └── server.js                # Entry point (DB connection + HTTP server)
 ├── CivicPulse.postman_collection.json
-├── CODE0_DEV_LOG.md
 ├── .gitignore
 └── README.md
 ```
@@ -280,9 +279,3 @@ Add your captured application screenshots to `docs/screenshots/` and link them h
 - Public ward-level complaint heatmap using MongoDB geospatial (`$near` / `$geoWithin`) queries.
 - Citizen upvotes / duplicate detection for nearby complaints.
 - Exportable CSV/PDF municipal reports for administrators.
-
----
-
-## 14. Code0 AI Development Log
-
-See [CODE0_DEV_LOG.md](./CODE0_DEV_LOG.md) for the template to record genuine Code0 VS Code Extension usage during assessment development.
